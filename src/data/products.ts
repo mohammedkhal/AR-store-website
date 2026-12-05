@@ -18,8 +18,6 @@ export interface Product {
   thumbnail: string;
   images?: string[];
   glbModel: string;
-  modelPosition?: string;
-  modelScale?: string;
   specs: {
     label: string;
     value: string;
@@ -45,8 +43,6 @@ export const products: Product[] = [
       resolveAssetUrl('/assets/images/chair_side_2.png'),
     ],
     glbModel: resolveAssetUrl('/assets/images/office_chair.glb'),
-    modelPosition: '0 0 0',
-    modelScale: '0.95 0.95 0.95',
     specs: [
       { label: 'Overall Dimensions', value: '29.5" W x 30.5" D x 45.25" H' },
       { label: 'Seat Dimensions', value: '20.5" W x 19.75" D x 18.0" H' },
@@ -76,8 +72,6 @@ export const products: Product[] = [
       resolveAssetUrl('/assets/images/plant.jpeg'),
     ],
     glbModel: resolveAssetUrl('/assets/images/plant.glb'),
-    modelPosition: '0 0 0.15',
-    modelScale: '1.1 1.1 1.1',
     specs: [
       { label: 'Vessel Dimensions', value: '6.0" dia. x 7.0" H' },
       { label: 'Overall Height (with foliage)', value: '14.0" H' },
@@ -107,8 +101,6 @@ export const products: Product[] = [
       resolveAssetUrl('/assets/images/couch_4.jpeg'),
     ],
     glbModel: resolveAssetUrl('/assets/images/couch.glb'),
-    modelPosition: '0 0 0.05',
-    modelScale: '0.55 0.55 0.55',
     specs: [
       { label: 'Overall Dimensions', value: '84" W x 36" D x 32" H' },
       { label: 'Seating Capacity', value: '3 adults comfortably' },
