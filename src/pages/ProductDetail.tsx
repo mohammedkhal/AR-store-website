@@ -27,8 +27,7 @@ declare global {
         'touch-action'?: string;
         'shadow-intensity'?: string;
         'auto-rotate'?: boolean;
-        position?: string;
-        scale?: string;
+        'tone-mapping'?: string;
       }, HTMLElement>;
     }
   }
@@ -77,9 +76,6 @@ export default function ProductDetail() {
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   }
-
-  const modelPosition = product.modelPosition ?? '0 0 0';
-  const modelScale = product.modelScale ?? '1 1 1';
 
   function handleLaunchAR() {
     if (!product) return;
@@ -166,11 +162,10 @@ export default function ProductDetail() {
                   ar-modes="webxr scene-viewer quick-look"
                   ar-scale="auto"
                   ar-placement={product.placement}
-                  position={modelPosition}
-                  scale={modelScale}
                   camera-controls
                   touch-action="pan-y"
                   shadow-intensity="1"
+                  tone-mapping="neutral"
                   auto-rotate
                   className={`w-full h-[520px] bg-zinc-100 ${tab !== 'spatial' ? 'hidden' : ''}`}
                   style={{ width: '100%', height: '520px', backgroundColor: '#f8fafc' }}
