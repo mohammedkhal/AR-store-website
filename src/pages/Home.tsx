@@ -87,12 +87,12 @@ export default function Home() {
               <Link
                 key={p.id}
                 to={`/product/${p.id}`}
-                className="group rounded-[1.5rem] border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-sky-300"
+                className="group flex flex-col rounded-[1.5rem] border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-sky-300"
               >
                 <div className="relative overflow-hidden rounded-t-[1.5rem]">
                   <img src={p.thumbnail} alt={p.name} className="w-full h-64 object-cover transition duration-500 group-hover:scale-105" />
                 </div>
-                <div className="p-6 flex flex-col h-full">
+                <div className="p-6 flex flex-col flex-1">
                   <span className="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold uppercase tracking-[0.32em] px-3 py-2 mb-4">
                     {p.category}
                   </span>
