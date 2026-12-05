@@ -102,7 +102,7 @@ export const products: Product[] = [
     ],
     glbModel: resolveAssetUrl('/assets/images/couch.glb'),
     specs: [
-      { label: 'Overall Dimensions', value: '84" W x 36" D x 32" H' },
+      { label: 'Overall Dimensions', value: '84" W x 42" D x 33" H' },
       { label: 'Seating Capacity', value: '3 adults comfortably' },
       { label: 'Material', value: 'Performance fabric upholstery with solid wood frame' },
       { label: 'Fill', value: 'High-density foam and feather blend cushions' },
