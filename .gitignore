@@ -24,3 +24,6 @@ dist-ssr
 
 # Playwright MCP artifacts
 .playwright-mcp/
+
+# Local model backups (never ship from public/)
+backups/
