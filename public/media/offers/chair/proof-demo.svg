@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" font-family="'Segoe UI', Tahoma, Arial, sans-serif">
+  <!-- Arabic lines end at their x on the right: text-anchor="end" in the default direction. With direction="rtl" on the root, Chrome flips the anchor and the lines run off the card. -->
+  <rect width="800" height="1000" fill="#FBF8F3"/>
+  <rect x="40" y="40" width="720" height="920" rx="28" fill="#FFFFFF" stroke="#DCD2C2" stroke-width="2"/>
+  <circle cx="680" cy="110" r="34" fill="#2F4A3A"/>
+  <text x="626" y="104" font-size="30" font-weight="700" fill="#1F1F1F" text-anchor="end">دار السنديان</text>
+  <text x="626" y="140" font-size="22" fill="#5B5650" text-anchor="end">منشور على إنستغرام · 25 تشرين الثاني 2026</text>
+  <rect x="80" y="180" width="640" height="440" rx="18" fill="#F4EDE2"/>
+  <g fill="none" stroke="#2F4A3A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <path d="M220 470 v-90 a30 30 0 0 1 30 -30 h300 a30 30 0 0 1 30 30 v90"/>
+    <path d="M190 470 h420 v60 h-420 z"/>
+    <path d="M215 530 v40 M585 530 v40"/>
+  </g>
+  <text x="720" y="700" font-size="34" font-weight="700" fill="#1F1F1F" text-anchor="end">كرسي مكتب بإمالة</text>
+  <text x="720" y="780" font-size="64" font-weight="800" fill="#B3471F" text-anchor="end">119 دينار</text>
+  <text x="720" y="840" font-size="24" fill="#5B5650" text-anchor="end">السعر كما نُشر بتاريخ 25 تشرين الثاني 2026</text>
+  <g transform="translate(400 420) rotate(-18)">
+    <rect x="-250" y="-60" width="500" height="120" rx="16" fill="none" stroke="#B3471F" stroke-width="8" opacity="0.85"/>
+    <text x="0" y="-6" font-size="44" font-weight="800" fill="#B3471F" text-anchor="middle" opacity="0.9">مثال توضيحي</text>
+    <text x="0" y="40" font-size="30" font-weight="700" fill="#B3471F" text-anchor="middle" opacity="0.9">DEMO EXAMPLE</text>
+  </g>
+</svg>

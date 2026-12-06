@@ -1,0 +1,142 @@
+[
+  {
+    "id": "sofa-sage-3-seat",
+    "showroomId": "beit-al-reem",
+    "category": "sofa",
+    "tags": ["قماش", "3 مقاعد", "أخضر", "رمادي", "fabric", "3-seater", "sage", "grey"],
+    "title": { "ar": "كنبة 3 مقاعد بقماش أخضر رمادي", "en": "3-seat sofa in sage-grey fabric" },
+    "description": {
+      "ar": "ظهر مكبّس وقماش ناعم سهل التنظيف، ومعها 3 مخدات.",
+      "en": "Button-tufted back and soft, easy-clean fabric. Comes with 3 cushions."
+    },
+    "priceNow": 249,
+    "priceBefore": 349,
+    "priceProofImage": "/media/offers/sofa/proof-demo.svg",
+    "priceProofDate": "2026-11-20",
+    "priceProofSource": {
+      "ar": "منشور المعرض على إنستغرام (مثال)",
+      "en": "The showroom's Instagram post (example)"
+    },
+    "installments": [
+      {
+        "bank": { "ar": "البنك أ (مثال)", "en": "Bank A (example)" },
+        "months": 12,
+        "monthly": 20.75,
+        "interestFree": true
+      },
+      {
+        "bank": { "ar": "البنك ب (مثال)", "en": "Bank B (example)" },
+        "months": 24,
+        "monthly": 11.5,
+        "interestFree": false
+      }
+    ],
+    "financeOptions": {
+      "ar": "تقسيط المعرض بالهوية وكشف الراتب: 6 أشهر بدون كفيل (مثال).",
+      "en": "In-store plan with your ID and a salary slip: 6 months, no guarantor (example)."
+    },
+    "deliveryCost": 10,
+    "assemblyCost": 0,
+    "deliveryDays": 3,
+    "warranty": { "ar": "كفالة سنة على الهيكل", "en": "1-year warranty on the frame" },
+    "returnPolicy": {
+      "ar": "إرجاع أو تبديل خلال 3 أيام إذا وصلت فيها ضرر",
+      "en": "Return or exchange within 3 days if it arrives damaged"
+    },
+    "offerStartsAt": "2026-12-06",
+    "offerEndsAt": "2027-02-28",
+    "dimensionsCm": { "w": 213, "d": 107, "h": 84 },
+    "glb": "/media/models/couch.glb",
+    "images": [
+      { "src": "/media/offers/sofa/photo-1" },
+      { "src": "/media/offers/sofa/photo-2" },
+      { "src": "/media/offers/sofa/photo-3" },
+      { "src": "/media/offers/sofa/photo-4" }
+    ],
+    "isDemo": true
+  },
+  {
+    "id": "recliner-office-chair",
+    "showroomId": "dar-al-sindian",
+    "category": "chair",
+    "tags": [
+      "كرسي مكتب",
+      "إمالة",
+      "مسند رجلين",
+      "بني",
+      "office chair",
+      "recliner",
+      "footrest",
+      "brown"
+    ],
+    "title": {
+      "ar": "كرسي مكتب منزلي بإمالة ومسند رجلين",
+      "en": "Reclining home-office chair with footrest"
+    },
+    "description": {
+      "ar": "قماش بني غامق، مسند راس ومسند ظهر، وقاعدة كروم بعجلات.",
+      "en": "Dark brown fabric, head and lumbar cushions, and a chrome base on wheels."
+    },
+    "priceNow": 89,
+    "priceBefore": 119,
+    "priceProofImage": "/media/offers/chair/proof-demo.svg",
+    "priceProofDate": "2026-11-25",
+    "priceProofSource": {
+      "ar": "بطاقة السعر بالمعرض (مثال)",
+      "en": "The price tag in the showroom (example)"
+    },
+    "installments": [
+      {
+        "bank": { "ar": "البنك أ (مثال)", "en": "Bank A (example)" },
+        "months": 6,
+        "monthly": 14.83,
+        "interestFree": true
+      }
+    ],
+    "deliveryCost": 0,
+    "assemblyCost": 5,
+    "deliveryDays": 2,
+    "warranty": { "ar": "كفالة 6 أشهر على الآلية", "en": "6-month warranty on the mechanism" },
+    "returnPolicy": {
+      "ar": "تبديل خلال 7 أيام إذا الكرتونة ما انفتحت",
+      "en": "Exchange within 7 days if the box is unopened"
+    },
+    "offerStartsAt": "2026-12-06",
+    "offerEndsAt": "2027-01-31",
+    "dimensionsCm": { "w": 52, "d": 58, "h": 100 },
+    "glb": "/media/models/office-chair.glb",
+    "images": [
+      { "src": "/media/offers/chair/photo-1" },
+      { "src": "/media/offers/chair/photo-2" },
+      { "src": "/media/offers/chair/photo-3" }
+    ],
+    "isDemo": true
+  },
+  {
+    "id": "dieffenbachia-plant",
+    "showroomId": "beit-al-reem",
+    "category": "decor",
+    "tags": ["نبتة", "ديكور", "أصيص", "plant", "indoor", "pot", "green"],
+    "title": { "ar": "نبتة ديفنباخيا داخلية مع أصيص", "en": "Indoor dieffenbachia plant with pot" },
+    "description": {
+      "ar": "نبتة خضرا بتتحمّل الضو الخفيف، مزروعة بأصيص تيراكوتا.",
+      "en": "A leafy plant that copes with low light, in a terracotta pot."
+    },
+    "priceNow": 18,
+    "installments": [],
+    "deliveryCost": 3,
+    "assemblyCost": 0,
+    "deliveryDays": 1,
+    "warranty": { "ar": "بنبدّلها إذا وصلت ذابلة", "en": "Replaced if it arrives wilted" },
+    "returnPolicy": {
+      "ar": "ما في إرجاع للنباتات بعد الاستلام",
+      "en": "No returns on plants after delivery"
+    },
+    "offerStartsAt": "2026-12-06",
+    "offerEndsAt": "2027-01-15",
+    "dimensionsCm": { "w": 49, "d": 51, "h": 69 },
+    "glb": "/media/models/plant.glb",
+    "images": [{ "src": "/media/offers/plant/photo-1" }],
+    "isDemo": true
+  }
+]

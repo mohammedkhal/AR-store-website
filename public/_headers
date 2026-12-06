@@ -1,0 +1,23 @@
+# Security and caching headers for Cloudflare Pages.
+#
+# CSP notes:
+# - script-src needs 'unsafe-inline': React Router writes small inline scripts into every
+#   pre-rendered page (route data and the module loader), and they differ per page.
+# - font-src allows data: because Vite inlines the smallest font subsets into the CSS.
+# - 'wasm-unsafe-eval' and blob: workers are for the 3D viewer's Draco decoder, served from
+#   /vendor/draco on this site. No third-party origin is allowed anywhere.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), xr-spatial-tracking=(self)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Fingerprinted build files never change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Everything else (photos, 3D models, the Draco decoder) keeps its name when replaced, so it gets
+# Pages' default: the browser checks back each time and gets a cheap 304 if nothing changed. A
+# longer cache would keep showing an old model, in the old size, after a showroom sends a new one.

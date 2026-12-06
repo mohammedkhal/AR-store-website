@@ -1,0 +1,15 @@
+build
+dist
+.react-router
+node_modules
+founder
+backups
+public
+package-lock.json
+test-results
+playwright-report
+.playwright-mcp
+.wrangler
+.claude
+.mcp.json
+*.md

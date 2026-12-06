@@ -1,0 +1,34 @@
+[
+  {
+    "id": "beit-al-reem",
+    "name": { "ar": "بيت الريم", "en": "Beit Al-Reem" },
+    "area": { "ar": "خلدا", "en": "Khalda" },
+    "areaId": "khalda",
+    "address": {
+      "ar": "خلدا، عمّان (عنوان للتوضيح)",
+      "en": "Khalda, Amman (illustrative address)"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Khalda%2C%20Amman",
+    "hours": {
+      "ar": "السبت إلى الخميس، 10 الصبح لـ 9 بالليل",
+      "en": "Saturday to Thursday, 10am to 9pm"
+    },
+    "isDemo": true
+  },
+  {
+    "id": "dar-al-sindian",
+    "name": { "ar": "دار السنديان", "en": "Dar Al-Sindian" },
+    "area": { "ar": "تلاع العلي", "en": "Tla' Al-Ali" },
+    "areaId": "tlaa-al-ali",
+    "address": {
+      "ar": "تلاع العلي، عمّان (عنوان للتوضيح)",
+      "en": "Tla' Al-Ali, Amman (illustrative address)"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tla%27a%20Al-Ali%2C%20Amman",
+    "hours": {
+      "ar": "كل يوم ما عدا الجمعة، 11 الصبح لـ 10 بالليل",
+      "en": "Every day except Friday, 11am to 10pm"
+    },
+    "isDemo": true
+  }
+]
