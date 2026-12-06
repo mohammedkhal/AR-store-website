@@ -176,5 +176,8 @@ from this plan:
 | Lighthouse | Not run. axe (WCAG 2.2 AA) runs on every main page in both languages in the end-to-end tests. |
 | Hosting | Static pages written as `x.html` so Pages serves them without a trailing-slash redirect; `404.html` replaces the catch-all rewrite. See `docs/decisions.md`. |
 
-Still needed from you: the business WhatsApp number, how you deploy to Cloudflare Pages, and the
-Instagram handle.
+Deploys run from your computer with wrangler, so `npm run deploy` now builds into `build/client`
+and publishes it, and its live build stops without a WhatsApp number (Cloudflare's own build of
+`main` already did).
+
+Still needed from you: the business WhatsApp number and the Instagram handle.

@@ -44,6 +44,7 @@ npm run dev               # http://localhost:5173
 | `npm run images` | Turns photos in `assets-src/` into responsive AVIF/WebP in `public/media/` |
 | `npm run screenshots` | Screenshots of the main pages in both languages into `docs/screenshots/` |
 | `npm run brand` | Regenerates the favicons and the site's share card |
+| `npm run deploy` | Builds and publishes to Cloudflare Pages (see below) |
 
 ### End-to-end tests
 
@@ -86,11 +87,24 @@ checks it. Plurals follow Arabic rules (`{count}` picks the right form).
 
 ## Deploying to Cloudflare Pages
 
+The site lives in the Pages project `ar-store-website`. From your computer, with wrangler:
+
+```bash
+npm run deploy -- preview   # a preview address, to check first
+npm run deploy              # the live site
+```
+
+The live build stops without a valid `VITE_BUSINESS_WHATSAPP` in `.env` (see `.env.example`), so
+the site can't go live sending reservations nowhere. The build output is `build/client` (it used to
+be `dist`).
+
+If you connect the GitHub repository to Pages instead:
+
 | Setting | Value |
 | --- | --- |
 | Build command | `npm run build` |
 | Build output directory | `build/client` |
-| Environment variables | See `.env.example`. A production build on `main` fails without a valid `VITE_BUSINESS_WHATSAPP`, so the site can't go live sending reservations nowhere. |
+| Environment variables | As in `.env.example`. A build of `main` fails without a valid `VITE_BUSINESS_WHATSAPP`. |
 
 `public/_headers` sets a strict Content Security Policy and the security headers, and
 `public/_redirects` sends the old demo-store links to their new pages. Unknown paths get the app's

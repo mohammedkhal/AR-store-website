@@ -4,14 +4,17 @@ const JORDAN_WHATSAPP = /^9627[789]\d{7}$/;
 
 type Env = Record<string, string | undefined>;
 
+/** A build for the live site: Cloudflare's own build of main, or `npm run deploy` from a computer. */
+const isRelease = (env: Env) =>
+  (env.CF_PAGES === '1' && env.CF_PAGES_BRANCH === 'main') || env.RELEASE_BUILD === '1';
+
 /**
- * Stops a Cloudflare Pages production build that would ship without a valid
- * reservation WhatsApp number: buyers' reservations would go nowhere, or to a
- * stranger. Local and preview builds still work and show a "number not set" state.
+ * Stops a build for the live site that would ship without a valid reservation
+ * WhatsApp number: buyers' reservations would go nowhere, or to a stranger. Local
+ * and preview builds still work and show a "number not set" state.
  */
 export function assertProductionEnv(env: Env): void {
-  const isCloudflareProduction = env.CF_PAGES === '1' && env.CF_PAGES_BRANCH === 'main';
-  if (!isCloudflareProduction) return;
+  if (!isRelease(env)) return;
 
   const number = env.VITE_BUSINESS_WHATSAPP ?? '';
   if (!JORDAN_WHATSAPP.test(number)) {

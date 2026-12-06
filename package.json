@@ -20,7 +20,8 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
     "images": "node scripts/optimize-images.ts",
     "brand": "node scripts/brand-assets.ts",
-    "screenshots": "node scripts/screenshots.ts"
+    "screenshots": "node scripts/screenshots.ts",
+    "deploy": "node scripts/deploy.ts"
   },
   "dependencies": {
     "@fontsource-variable/readex-pro": "5.3.1",

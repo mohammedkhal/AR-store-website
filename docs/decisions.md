@@ -86,8 +86,9 @@ it on close, so its own URL changes never fight the history entry.
 keeps its own text while typing and takes the URL's text only when something else changed the URL.
 
 **Reservations end in WhatsApp**, with a code the buyer says at the showroom. There is no backend yet;
-`ReservationService` is the seam for one. A production build fails without a valid business WhatsApp
-number, so reservations can never go to a wrong or empty number.
+`ReservationService` is the seam for one. A build for the live site (Cloudflare's build of `main`, or
+`npm run deploy` from a computer) fails without a valid business WhatsApp number, so reservations can
+never go to a wrong or empty number.
 
 ## Accessibility
 
