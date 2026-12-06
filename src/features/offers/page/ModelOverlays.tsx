@@ -5,7 +5,7 @@ import { textDirection } from '@/i18n/locales';
 import { pickText } from '@/i18n/localized';
 import { track } from '@/lib/analytics';
 import { formatNumber } from '@/lib/format';
-import type { ModelViewerElement, Vector3 } from '@/types/model-viewer';
+import type { ARStatus, ModelViewerElement, Vector3 } from '@/types/model-viewer';
 
 /** Metres the size labels sit away from the model, so they never cover it. */
 const LABEL_GAP_M = 0.06;
@@ -47,20 +47,24 @@ export function boxPoints(viewer: ModelViewerElement) {
 
 /**
  * Width, depth and height drawn on the model, labelled with the offer's measured sizes in cm.
- * Rendered inside <model-viewer> once the model has loaded.
+ * Rendered inside <model-viewer> once the model has loaded. In AR in the browser the labels
+ * stay on the placed piece; the phone's own AR apps can't show them (see ar-sources.ts).
  */
 export function DimensionLines({
   viewerRef,
   points,
   offer,
+  ar,
 }: {
   viewerRef: RefObject<ModelViewerElement | null>;
   points: BoxPoints;
   offer: Offer;
+  ar: ARStatus;
 }) {
   const t = useT();
   const locale = useLocale();
   const lineRefs = useRef<(SVGLineElement | null)[]>([]);
+  const inAR = ar === 'session-started' || ar === 'object-placed';
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -78,13 +82,17 @@ export function DimensionLines({
         line.setAttribute('y2', String(b.y));
       });
     };
-    const frame = requestAnimationFrame(draw);
+    // In AR the phone itself moves the camera, without camera-change events: follow every frame.
+    let frame = requestAnimationFrame(function tick() {
+      draw();
+      if (inAR) frame = requestAnimationFrame(tick);
+    });
     viewer.addEventListener('camera-change', draw);
     return () => {
       cancelAnimationFrame(frame);
       viewer.removeEventListener('camera-change', draw);
     };
-  }, [viewerRef, points]);
+  }, [viewerRef, points, inAR]);
 
   const sizes: Record<Axis, number> = {
     w: offer.dimensionsCm.w,
@@ -120,7 +128,12 @@ export function DimensionLines({
           {formatNumber(sizes[axis], locale)} {t('common.cm')}
         </span>
       ))}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+      {/* While AR looks for the floor, model-viewer hides the labels; the lines wait with them. */}
+      <svg
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        visibility={ar === 'session-started' ? 'hidden' : undefined}
+        aria-hidden="true"
+      >
         {LINES.map(([from, to], i) => (
           <line
             key={`${from}-${to}`}

@@ -82,7 +82,13 @@ export function OfferView({ offer }: { offer: Offer }) {
 
       <div className="mt-2 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
         <div className="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:self-start">
-          <OfferMedia offer={offer} title={title.text} tab={tab} onTabChange={changeTab} />
+          <OfferMedia
+            offer={offer}
+            title={title.text}
+            tab={tab}
+            onTabChange={changeTab}
+            onReserve={active ? () => setReserveChoice({ open: true, from: 'ar' }) : undefined}
+          />
         </div>
         <OfferSummary
           offer={offer}

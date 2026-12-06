@@ -14,10 +14,12 @@ type OfferMediaProps = {
   title: string;
   tab: MediaTab;
   onTabChange: (tab: MediaTab) => void;
+  /** Holds the price from inside AR (Quick Look's banner button). */
+  onReserve?: () => void;
 };
 
 /** Real photos first; the 3D model and AR in the second tab, loaded only when opened. */
-export function OfferMedia({ offer, title, tab, onTabChange }: OfferMediaProps) {
+export function OfferMedia({ offer, title, tab, onTabChange, onReserve }: OfferMediaProps) {
   const t = useT();
   const locale = useLocale();
   const tabRefs = useRef<Record<MediaTab, HTMLButtonElement | null>>({ photos: null, room: null });
@@ -111,7 +113,7 @@ export function OfferMedia({ offer, title, tab, onTabChange }: OfferMediaProps) 
         )}
       </div>
       <div id="panel-room" role="tabpanel" aria-labelledby="tab-room" hidden={tab !== 'room'}>
-        {roomMounted && <ModelStage offer={offer} title={title} />}
+        {roomMounted && <ModelStage offer={offer} title={title} onReserve={onReserve} />}
       </div>
     </div>
   );

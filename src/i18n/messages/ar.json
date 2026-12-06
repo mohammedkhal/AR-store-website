@@ -152,6 +152,7 @@
     "height": "الارتفاع",
     "dimensionsValue": "{w} × {d} × {h} سم",
     "dimensionsHint": "عرض × عمق × ارتفاع",
+    "arSizes": "العرض {w} · العمق {d} · الارتفاع {h} سم",
     "proofTitle": "دليل السعر القديم",
     "proofSource": "المصدر: {source}",
     "proofDate": "بتاريخ {date}",

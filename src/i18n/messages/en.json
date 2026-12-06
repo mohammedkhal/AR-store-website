@@ -148,6 +148,7 @@
     "height": "Height",
     "dimensionsValue": "{w} × {d} × {h} cm",
     "dimensionsHint": "Width × depth × height",
+    "arSizes": "Width {w} · Depth {d} · Height {h} cm",
     "proofTitle": "Proof of the old price",
     "proofSource": "Source: {source}",
     "proofDate": "Dated {date}",

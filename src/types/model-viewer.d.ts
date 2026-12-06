@@ -33,6 +33,9 @@ declare module 'react' {
 /** The parts of the element's runtime API this site reads. */
 export type Vector3 = { x: number; y: number; z: number };
 
+/** The `ar-status` event's `detail.status`: AR in the browser (WebXR) moves through these. */
+export type ARStatus = 'not-presenting' | 'session-started' | 'object-placed' | 'failed';
+
 export interface ModelViewerElement extends HTMLElement {
   readonly canActivateAR: boolean;
   readonly loaded: boolean;

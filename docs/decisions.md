@@ -60,6 +60,13 @@ that matches it.
 
 **`ar-scale="fixed"`** so the piece can't be pinch-resized in AR.
 
+**Sizes in AR.** AR in the browser (WebXR, Android Chrome) shows the same size labels: opening
+AR turns them on, and they appear once the piece is placed. Scene Viewer (other Android browsers)
+and Quick Look (iPhone) are the phone's own apps and can't show anything from the page, so the
+model's URL carries the sizes as text (`src/features/offers/page/ar-sources.ts`): Scene Viewer's
+title, sizes first because it cuts after 60 characters, and a Quick Look banner. Quick Look shows
+no banner without a button, so its button holds the price.
+
 **The AR button sits under the 3D view**, not over it, so it never covers the model or the size
 labels. While the size labels show, the camera steps back (and `max-camera-orbit` allows it) so all
 three labels stay inside the frame, for tall pieces too.

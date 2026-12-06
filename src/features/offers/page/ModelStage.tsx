@@ -1,12 +1,14 @@
 import { Box, Info, Loader2, RotateCcw, Ruler, ScanLine, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Picture } from '@/components/ui/Picture';
 import type { Offer } from '@/data/schema';
 import { useLocale, useT } from '@/i18n/locale-context';
 import { useClientValue } from '@/lib/use-client-value';
 import { formatNumber } from '@/lib/format';
 import { track } from '@/lib/analytics';
-import type { ModelViewerElement } from '@/types/model-viewer';
+import type { ARStatus, ModelViewerElement } from '@/types/model-viewer';
+import { arSources } from './ar-sources';
 import { boxPoints, DimensionLines, ModelHotspots, type BoxPoints } from './ModelOverlays';
 
 type Status = 'idle' | 'loading' | 'ready' | 'error';
@@ -36,9 +38,14 @@ async function loadModelViewer() {
 let inAppBrowser: boolean | undefined;
 const isInAppBrowser = () => (inAppBrowser ??= /Instagram|FBAN|FBAV/i.test(navigator.userAgent));
 
-type ModelStageProps = { offer: Offer; title: string };
+type ModelStageProps = {
+  offer: Offer;
+  title: string;
+  /** Holds the price. Quick Look's banner button calls it; without it there is no button. */
+  onReserve?: () => void;
+};
 
-export function ModelStage({ offer, title }: ModelStageProps) {
+export function ModelStage({ offer, title, onReserve }: ModelStageProps) {
   const t = useT();
   const locale = useLocale();
   const viewerRef = useRef<ModelViewerElement>(null);
@@ -46,9 +53,15 @@ export function ModelStage({ offer, title }: ModelStageProps) {
   const [canAR, setCanAR] = useState<boolean | null>(null);
   const [box, setBox] = useState<BoxPoints | null>(null);
   const [showSizes, setShowSizes] = useState(false);
+  const [arStatus, setArStatus] = useState<ARStatus>('not-presenting');
   const inApp = useClientValue(isInAppBrowser, false);
   const cover = offer.images[0];
   const { w, d, h } = offer.dimensionsCm;
+  const sources = arSources(offer, {
+    sizes: t('offer.arSizes', { w, d, h }),
+    title,
+    action: onReserve && t('offer.reserveSticky'),
+  });
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -64,6 +77,26 @@ export function ModelStage({ offer, title }: ModelStageProps) {
     return () => {
       viewer.removeEventListener('load', onLoad);
       viewer.removeEventListener('error', onError);
+    };
+  }, [status]);
+
+  // Keep the latest callback without re-adding the listeners on every render.
+  const reserveRef = useRef(onReserve);
+  useEffect(() => {
+    reserveRef.current = onReserve;
+  }, [onReserve]);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || status !== 'ready') return;
+    const onStatus = (event: Event) =>
+      setArStatus((event as CustomEvent<{ status: ARStatus }>).detail.status);
+    const onBannerButton = () => reserveRef.current?.();
+    viewer.addEventListener('ar-status', onStatus);
+    viewer.addEventListener('quick-look-button-tapped', onBannerButton);
+    return () => {
+      viewer.removeEventListener('ar-status', onStatus);
+      viewer.removeEventListener('quick-look-button-tapped', onBannerButton);
     };
   }, [status]);
 
@@ -88,20 +121,27 @@ export function ModelStage({ offer, title }: ModelStageProps) {
     viewer.cameraOrbit = viewer.cameraOrbit === start ? startOrbit(showSizes, true) : start;
   };
 
-  const openAR = () => {
-    track('open_ar', { offer_id: offer.id });
-    void viewerRef.current?.activateAR();
-  };
-
-  const toggleSizes = () => {
-    const next = !showSizes;
+  const setSizes = (next: boolean) => {
     setShowSizes(next);
-    track('toggle_dimensions', { offer_id: offer.id, on: next });
     // Keep the angle the visitor turned to; only step back or in.
     const viewer = viewerRef.current;
     if (!viewer) return;
     const { theta, phi } = viewer.getCameraOrbit();
     viewer.cameraOrbit = `${theta}rad ${phi}rad ${cameraRadius(next)}`;
+  };
+
+  const toggleSizes = () => {
+    const next = !showSizes;
+    setSizes(next);
+    track('toggle_dimensions', { offer_id: offer.id, on: next });
+  };
+
+  const openAR = () => {
+    track('open_ar', { offer_id: offer.id });
+    // AR in the browser shows the sizes too. They go in before AR starts, so model-viewer
+    // hides them with its own labels until the piece is placed.
+    if (!showSizes) flushSync(() => setSizes(true));
+    void viewerRef.current?.activateAR();
   };
 
   return (
@@ -120,8 +160,8 @@ export function ModelStage({ offer, title }: ModelStageProps) {
           <model-viewer
             dir="ltr"
             ref={viewerRef}
-            src={offer.glb}
-            ios-src={offer.usdz}
+            src={sources.src}
+            ios-src={sources.iosSrc}
             alt={t('offer.mediaLabel', { title })}
             ar
             ar-modes="webxr scene-viewer quick-look"
@@ -136,7 +176,7 @@ export function ModelStage({ offer, title }: ModelStageProps) {
             loading="eager"
           >
             {showSizes && box && (
-              <DimensionLines viewerRef={viewerRef} points={box} offer={offer} />
+              <DimensionLines viewerRef={viewerRef} points={box} offer={offer} ar={arStatus} />
             )}
             {offer.hotspots && <ModelHotspots offer={offer} hotspots={offer.hotspots} />}
             {/* The AR button lives under the stage, where it never covers the model; this empty
