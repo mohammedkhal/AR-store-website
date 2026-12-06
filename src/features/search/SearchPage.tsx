@@ -1,7 +1,7 @@
 import { Check, ChevronDown, History, SearchX, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
-import { useModalDialog } from '@/components/ui/use-modal-dialog';
+import { Sheet } from '@/components/ui/Sheet';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { CATEGORIES, type Category, type LocalizedText } from '@/data/schema';
 import { OfferCard } from '@/features/offers/OfferCard';
@@ -15,7 +15,7 @@ import { useNow } from '@/lib/use-now';
 import { addRecentSearch, recentSearches } from './recent-searches';
 import { SORT_KEYS, type SearchFilters, type SortKey } from './search.service';
 import { siteSearch } from './site-search';
-import { useSearchQuery, type SearchQueryState } from './use-search-query';
+import { useSearchQuery, type Refinements } from './use-search-query';
 
 const PRICE_TIERS = [100, 250, 500, 1000] as const;
 
@@ -124,7 +124,12 @@ export function SearchPage() {
 
       <div className="mt-4 flex items-center gap-2">
         <div className="shrink-0 md:hidden">
-          <MobileFilters query={{ ...query, filters }} areas={areas} resultCount={hits.length} />
+          <MobileFilters
+            text={text}
+            refinements={{ filters, sort }}
+            areas={areas}
+            onApply={query.setRefinements}
+          />
         </div>
         <CategoryChips
           selected={filters.category}
@@ -133,7 +138,11 @@ export function SearchPage() {
         />
       </div>
       <div className="mt-4 hidden flex-wrap items-end gap-3 md:flex">
-        <FilterControls query={{ ...query, filters }} areas={areas} />
+        <FilterControls
+          refinements={{ filters, sort }}
+          areas={areas}
+          onChange={query.setRefinements}
+        />
       </div>
 
       {!hasText && (
@@ -336,15 +345,24 @@ function SelectField({
 }
 
 /** Area, price, interest-free and sort. Shown in a row on wide screens and in a sheet on phones. */
-function FilterControls({ query, areas }: { query: SearchQueryState; areas: AreaOption[] }) {
+function FilterControls({
+  refinements,
+  areas,
+  onChange,
+}: {
+  refinements: Refinements;
+  areas: AreaOption[];
+  onChange: (refinements: Refinements) => void;
+}) {
   const t = useT();
   const locale = useLocale();
-  const { filters } = query;
+  const { filters, sort } = refinements;
   // A price from a shared link that is not one of the tiers still shows as chosen.
   const tiers = [...new Set([...PRICE_TIERS, filters.maxPrice ?? PRICE_TIERS[0]])].sort(
     (a, b) => a - b,
   );
-  const update = (patch: SearchFilters) => query.setFilters(withoutEmpty({ ...filters, ...patch }));
+  const update = (patch: SearchFilters) =>
+    onChange({ sort, filters: withoutEmpty({ ...filters, ...patch }) });
 
   return (
     <>
@@ -376,8 +394,8 @@ function FilterControls({ query, areas }: { query: SearchQueryState; areas: Area
 
       <SelectField
         label={t('search.sort')}
-        value={query.sort}
-        onChange={(sort) => query.setSort(sort as SortKey)}
+        value={sort}
+        onChange={(next) => onChange({ filters, sort: next as SortKey })}
       >
         {SORT_KEYS.map((key) => (
           <option key={key} value={key}>
@@ -407,17 +425,19 @@ function FilterControls({ query, areas }: { query: SearchQueryState; areas: Area
 }
 
 function MobileFilters({
-  query,
+  text,
+  refinements,
   areas,
-  resultCount,
+  onApply,
 }: {
-  query: SearchQueryState;
+  text: string;
+  refinements: Refinements;
   areas: AreaOption[];
-  resultCount: number;
+  onApply: (refinements: Refinements) => void;
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
-  const count = activeFilterCount(query.filters);
+  const count = activeFilterCount(refinements.filters);
 
   return (
     <>
@@ -432,71 +452,62 @@ function MobileFilters({
       </button>
       {open && (
         <FiltersSheet
-          query={query}
+          text={text}
+          initial={refinements}
           areas={areas}
-          resultCount={resultCount}
-          onClose={() => setOpen(false)}
+          onClose={(chosen) => {
+            setOpen(false);
+            onApply(chosen);
+          }}
         />
       )}
     </>
   );
 }
 
+/**
+ * The filters on a phone. Choices are a draft, applied when the sheet closes, so the button can
+ * show how many results they give and Back closes the sheet without undoing them.
+ */
 function FiltersSheet({
-  query,
+  text,
+  initial,
   areas,
-  resultCount,
   onClose,
 }: {
-  query: SearchQueryState;
+  text: string;
+  initial: Refinements;
   areas: AreaOption[];
-  resultCount: number;
-  onClose: () => void;
+  onClose: (chosen: Refinements) => void;
 }) {
   const t = useT();
-  const titleId = useId();
-  const dialogRef = useModalDialog(true, onClose);
-  const close = () => dialogRef.current?.close();
+  const now = useNow();
+  const [draft, setDraft] = useState(initial);
+  const count = siteSearch().search({ text, ...draft }, now).length;
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby={titleId}
-      className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-xl bg-surface p-0 text-ink shadow-sheet backdrop:bg-ink/45 open:animate-sheet-in"
-    >
-      <div className="px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3">
-        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line" aria-hidden="true" />
-        <div className="flex items-center justify-between gap-3">
-          <h2 id={titleId} className="font-display text-xl font-semibold text-primary">
-            {t('search.filters')}
-          </h2>
-          <button
-            type="button"
-            onClick={close}
-            className="-me-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors duration-fast hover:bg-primary/5"
-            aria-label={t('common.close')}
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="mt-4 flex flex-col gap-4">
-          <FilterControls query={query} areas={areas} />
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            className="btn-quiet px-3"
-            onClick={() => query.setFilters({})}
-            disabled={activeFilterCount(query.filters) === 0}
-          >
-            {t('search.clearFilters')}
-          </button>
-          <button type="button" className="btn-primary px-3" onClick={close}>
-            {t('search.showResults', { count: resultCount })}
-          </button>
-        </div>
-      </div>
-    </dialog>
+    <Sheet title={t('search.filters')} onClose={() => onClose(draft)}>
+      {(close) => (
+        <>
+          <div className="mt-2 flex flex-col gap-4">
+            <FilterControls refinements={draft} areas={areas} onChange={setDraft} />
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              className="btn-quiet px-3"
+              onClick={() => setDraft({ ...draft, filters: {} })}
+              disabled={activeFilterCount(draft.filters) === 0}
+            >
+              {t('search.clearFilters')}
+            </button>
+            <button type="button" className="btn-primary px-3" onClick={close}>
+              {t('search.showResults', { count })}
+            </button>
+          </div>
+        </>
+      )}
+    </Sheet>
   );
 }
 

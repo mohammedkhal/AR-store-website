@@ -18,8 +18,11 @@ export type SearchQueryState = {
   sort: SortKey;
   setText: (text: string) => void;
   setFilters: (filters: SearchFilters) => void;
-  setSort: (sort: SortKey) => void;
+  /** Filters and sort in one URL change, for the phone's filter sheet. */
+  setRefinements: (refinements: Refinements) => void;
 };
+
+export type Refinements = Pick<SearchQuery, 'filters' | 'sort'>;
 
 /**
  * The search lives in the URL, so a search can be shared, reloaded and reached from the header
@@ -58,6 +61,6 @@ export function useSearchQuery(): SearchQueryState {
       write({ ...fromUrl, text: next });
     },
     setFilters: (filters) => write({ ...fromUrl, text, filters }),
-    setSort: (sort) => write({ ...fromUrl, text, sort }),
+    setRefinements: (refinements) => write({ ...fromUrl, text, ...refinements }),
   };
 }

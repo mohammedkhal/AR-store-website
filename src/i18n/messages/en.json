@@ -300,7 +300,17 @@
     "rowDelivery": "Delivery",
     "rowSize": "Size",
     "rowShowroom": "Showroom",
-    "rowEnds": "Ends"
+    "rowEnds": "Ends",
+    "allSaved": "All saved to your list",
+    "compareCount": {
+      "one": "{count} offer picked",
+      "other": "{count} offers picked"
+    },
+    "count": {
+      "one": "{count} offer",
+      "other": "{count} offers"
+    },
+    "monthlyValue": "{amount} a month"
   },
   "how": {
     "title": "How Jarrebha works",

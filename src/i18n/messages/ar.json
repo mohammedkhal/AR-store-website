@@ -314,7 +314,25 @@
     "rowDelivery": "التوصيل",
     "rowSize": "المقاس",
     "rowShowroom": "المعرض",
-    "rowEnds": "ينتهي"
+    "rowEnds": "ينتهي",
+    "allSaved": "كلهم محفوظين بقائمتك",
+    "compareCount": {
+      "zero": "ما اخترت شي",
+      "one": "اخترت عرض واحد",
+      "two": "اخترت عرضين",
+      "few": "اخترت {count} عروض",
+      "many": "اخترت {count} عرضاً",
+      "other": "اخترت {count} عرض"
+    },
+    "count": {
+      "zero": "ما في عروض",
+      "one": "عرض واحد",
+      "two": "عرضين",
+      "few": "{count} عروض",
+      "many": "{count} عرضاً",
+      "other": "{count} عرض"
+    },
+    "monthlyValue": "{amount} شهرياً"
   },
   "how": {
     "title": "كيف بتشتغل جرّبها",
