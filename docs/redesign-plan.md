@@ -161,3 +161,20 @@ I won't touch `.mcp.json`, `.claude/`, `.playwright-mcp/`, `.wrangler/`, `backup
 3. **How you deploy to Cloudflare Pages:** GitHub integration or `wrangler`.
 4. **The Instagram handle**, if you have one yet. Otherwise I'll leave a placeholder.
 5. Whether you still use Bolt.new (for keeping `.bolt/`).
+
+## 9. How it turned out
+
+All nine phases are done, on `redesign-jarrebha`, one or more commits each. Where the work differs
+from this plan:
+
+| Plan | Outcome |
+|---|---|
+| Plant about 15 × 15 × 36 cm, chair about 75 × 77 × 115 cm | The models measure 49 × 51 × 69 cm and 52 × 58 × 100 cm, so the demo offers use those sizes. The build now checks every model against its offer (within 2 cm), instead of a Playwright test. The chair model also faced sideways and was turned to face the viewer. |
+| Compress `office_chair.glb` and `plant.glb` | Not done: the compression tool could not be downloaded in this session. The command is in `docs/decisions.md`. Both load only on tap. |
+| Old routes 301 to `/ar` | `/product/*` goes to `/ar/search`, `/cart` to `/ar/list`, `/solutions` to `/ar/how-it-works`, `/accounts` to `/ar`. |
+| Screenshots at 360/390/414 px and desktop | 390 px and 1280 px, both languages, in `docs/screenshots/`. The end-to-end tests run at 390 px and on desktop. |
+| Lighthouse | Not run. axe (WCAG 2.2 AA) runs on every main page in both languages in the end-to-end tests. |
+| Hosting | Static pages written as `x.html` so Pages serves them without a trailing-slash redirect; `404.html` replaces the catch-all rewrite. See `docs/decisions.md`. |
+
+Still needed from you: the business WhatsApp number, how you deploy to Cloudflare Pages, and the
+Instagram handle.
