@@ -1,16 +1,22 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { reactRouter } from '@react-router/dev/vite';
 import { fileURLToPath, URL } from 'node:url';
+import { defineConfig, loadEnv } from 'vite';
+import { assertProductionEnv } from './src/lib/build-guard';
 
-// https://vitejs.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+export default defineConfig(({ command, mode }) => {
+  if (command === 'build') {
+    assertProductionEnv({ ...process.env, ...loadEnv(mode, process.cwd(), 'VITE_') });
+  }
+
+  return {
+    plugins: [reactRouter()],
+    resolve: {
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
-  },
-  optimizeDeps: {
-    exclude: ['lucide-react'],
-  },
+    define: {
+      // Fixed "now" shared by the pre-render and the first client render, so
+      // date-dependent output hydrates without a mismatch.
+      __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    },
+  };
 });

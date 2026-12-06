@@ -1,0 +1,42 @@
+{
+  "/media/offers/chair/photo-1": {
+    "width": 1376,
+    "height": 768,
+    "widths": [480, 960, 1376]
+  },
+  "/media/offers/chair/photo-2": {
+    "width": 681,
+    "height": 768,
+    "widths": [480, 681]
+  },
+  "/media/offers/chair/photo-3": {
+    "width": 674,
+    "height": 768,
+    "widths": [480, 674]
+  },
+  "/media/offers/plant/photo-1": {
+    "width": 720,
+    "height": 649,
+    "widths": [480, 720]
+  },
+  "/media/offers/sofa/photo-1": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [480, 960, 1440]
+  },
+  "/media/offers/sofa/photo-2": {
+    "width": 1280,
+    "height": 1599,
+    "widths": [480, 960, 1280]
+  },
+  "/media/offers/sofa/photo-3": {
+    "width": 1280,
+    "height": 1600,
+    "widths": [480, 960, 1280]
+  },
+  "/media/offers/sofa/photo-4": {
+    "width": 1280,
+    "height": 1599,
+    "widths": [480, 960, 1280]
+  }
+}

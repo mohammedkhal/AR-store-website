@@ -1,0 +1,70 @@
+/*
+ * Design tokens. Colours are space-separated RGB channels so Tailwind can add opacity
+ * (bg-primary/10). Contrast on --color-bg (linen): ink 14.4:1, ink-muted 6.2:1,
+ * primary 8.4:1; white on --color-action 5.47:1. Never lighten the action colour.
+ */
+:root {
+  /* Brand */
+  --color-olive: 47 74 58; /* #2F4A3A */
+  --color-olive-deep: 33 54 42; /* #21362A */
+  --color-linen: 244 237 226; /* #F4EDE2 */
+  --color-linen-deep: 234 224 207; /* #EAE0CF */
+  --color-paper: 251 248 243; /* #FBF8F3 */
+  --color-terracotta: 179 71 31; /* #B3471F */
+  --color-terracotta-deep: 150 58 24; /* #963A18 */
+  --color-ink: 31 31 31; /* #1F1F1F */
+
+  /* Semantic roles: components use these, never the brand names above. */
+  --color-bg: var(--color-linen);
+  --color-bg-deep: var(--color-linen-deep);
+  --color-surface: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-text-muted: 91 86 80; /* #5B5650 */
+  --color-primary: var(--color-olive);
+  --color-primary-deep: var(--color-olive-deep);
+  --color-on-primary: 251 248 243;
+  --color-action: var(--color-terracotta);
+  --color-action-deep: var(--color-terracotta-deep);
+  --color-on-action: 255 255 255;
+  --color-border: 220 210 194; /* #DCD2C2 */
+  --color-danger: 159 29 29; /* #9F1D1D */
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* Type */
+  --text-display: clamp(2.25rem, 1.4rem + 4.2vw, 4rem);
+  --text-title: clamp(1.625rem, 1.25rem + 1.6vw, 2.375rem);
+
+  /* Layout */
+  --header-height: 4rem;
+  --page-gutter: 1.25rem;
+  --page-max: 72rem;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(31 31 31 / 0.05), 0 8px 24px -12px rgb(47 74 58 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(31 31 31 / 0.06), 0 16px 32px -14px rgb(47 74 58 / 0.28);
+  --shadow-sheet: 0 -12px 40px -12px rgb(31 31 31 / 0.25);
+
+  /* Layers */
+  --z-header: 30;
+  --z-sticky-bar: 40;
+  --z-sheet: 50;
+  --z-toast: 60;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 2rem;
+    --header-height: 4.5rem;
+  }
+}

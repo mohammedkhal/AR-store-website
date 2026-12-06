@@ -27,3 +27,11 @@ dist-ssr
 
 # Local model backups (never ship from public/)
 backups/
+
+# React Router build + generated route types
+build/
+.react-router/
+
+# Test output
+test-results/
+playwright-report/
