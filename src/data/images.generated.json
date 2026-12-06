@@ -1,4 +1,9 @@
 {
+  "/media/home/hero-sofa": {
+    "width": 899,
+    "height": 460,
+    "widths": [480, 899]
+  },
   "/media/offers/chair/photo-1": {
     "width": 1376,
     "height": 768,
@@ -20,9 +25,9 @@
     "widths": [480, 720]
   },
   "/media/offers/sofa/photo-1": {
-    "width": 1600,
-    "height": 1200,
-    "widths": [480, 960, 1440]
+    "width": 930,
+    "height": 698,
+    "widths": [480, 930]
   },
   "/media/offers/sofa/photo-2": {
     "width": 1280,

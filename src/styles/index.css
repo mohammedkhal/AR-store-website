@@ -22,6 +22,11 @@
     overscroll-behavior-y: none;
   }
 
+  /* The page behind an open dialog or sheet does not scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   :focus-visible {
     outline: 3px solid rgb(var(--color-action));
     outline-offset: 2px;
@@ -66,7 +71,7 @@
   }
 
   .section-title {
-    @apply font-display text-title font-semibold text-primary;
+    @apply text-balance font-display text-title font-semibold text-primary;
   }
 
   /* The one button family: solid action, solid primary, quiet outline. */

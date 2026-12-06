@@ -3,6 +3,8 @@ const role = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
 
 export default {
   content: ['./src/**/*.{ts,tsx}'],
+  // Hover styles apply only on devices that can hover, so taps never leave a stuck state.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

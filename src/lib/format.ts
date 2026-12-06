@@ -40,3 +40,25 @@ export function toDate(date: string | Date): Date {
     ? new Date(`${date}T00:00:00${AMMAN_UTC_OFFSET}`)
     : new Date(date);
 }
+
+/** «بيت الريم، خلدا» / "Beit Al-Reem, Khalda". */
+export function joinParts(parts: readonly string[], locale: Locale): string {
+  return parts.join(locale === 'ar' ? '، ' : ', ');
+}
+
+/** «الأحد» / "Sunday", for a calendar day in Amman. */
+export function formatWeekdayName(date: string | Date, locale: Locale): string {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
+    weekday: 'long',
+    timeZone: 'Asia/Amman',
+  }).format(toDate(date));
+}
+
+/** «6 كانون الأول» / "6 December". */
+export function formatDayMonth(date: string | Date, locale: Locale): string {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'Asia/Amman',
+  }).format(toDate(date));
+}
