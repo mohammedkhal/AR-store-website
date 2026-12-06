@@ -16,7 +16,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-header border-b border-line/60 bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/75">
       <div className="page-wrap flex h-header items-center gap-3">
-        <Link to={href('/')} className="me-auto rounded-md" aria-label={t('nav.home')}>
+        {/* Named by the logo's visible text, so voice control users can say what they see. */}
+        <Link to={href('/')} className="me-auto rounded-md">
           <Logo name={t('brand.name')} latinName={t('brand.latinName')} />
         </Link>
 

@@ -174,8 +174,9 @@ export function InstallmentsTable({ offer, children }: { offer: Offer; children?
       {offer.installments.length === 0 ? (
         <p className="text-ink-muted">{t('offer.noInstallments')}</p>
       ) : (
-        <div className="-mx-1 overflow-x-auto">
-          <table className="w-full min-w-[22rem] text-sm">
+        // Fits a phone's width without scrolling sideways; long bank names wrap.
+        <div className="-mx-1">
+          <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line text-ink-muted">
                 <th scope="col" className="px-1 pb-2 text-start font-semibold">
