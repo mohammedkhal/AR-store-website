@@ -95,4 +95,4 @@ const files = await listImages(SOURCE_DIR);
 const entries = await Promise.all(files.map(optimize));
 const manifest = Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b)));
 await writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
-console.warn(`Optimized ${files.length} images → ${OUTPUT_DIR}, manifest → ${MANIFEST_PATH}`);
+console.log(`Optimized ${files.length} images → ${OUTPUT_DIR}, manifest → ${MANIFEST_PATH}`);

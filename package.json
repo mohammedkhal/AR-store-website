@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router build",
+    "postbuild": "node scripts/postbuild.ts",
     "prebuild": "npm run validate:data",
-    "preview": "vite preview --outDir build/client",
+    "preview": "node scripts/serve-pages.ts",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
     "format": "prettier --write .",

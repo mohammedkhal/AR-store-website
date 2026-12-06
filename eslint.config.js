@@ -34,4 +34,9 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // Command-line scripts report what they did on standard output.
+    files: ['scripts/**/*.ts'],
+    rules: { 'no-console': 'off' },
+  },
 );

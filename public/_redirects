@@ -1,1 +1,9 @@
-/*  /index.html  200
+# Cloudflare Pages follows these before looking for a file, so there is no catch-all rewrite
+# here: it would hide the pre-rendered pages. Unknown paths get 404.html (the app shell, copied
+# from the SPA fallback after the build), which shows the not-found page with a real 404.
+
+# Routes of the old demo store, kept so old links and shares still land somewhere useful.
+/product/*   /ar/search        301
+/cart        /ar/list          301
+/solutions   /ar/how-it-works  301
+/accounts    /ar               301

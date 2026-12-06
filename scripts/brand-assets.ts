@@ -128,4 +128,4 @@ p { font-size: 28px; line-height: 1.5; color: ${COLOUR.muted}; margin-top: 20px;
 
 await writeIcons();
 await writeShareCard();
-console.warn('Wrote favicons and public/og/jarrebha-og.png');
+console.log('Wrote favicons and public/og/jarrebha-og.png');
