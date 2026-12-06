@@ -1,13 +1,17 @@
-import { BadgeCheck, Check, Clock, ExternalLink, MapPin, Minus, Ruler } from 'lucide-react';
+import { BadgeCheck, Check, ExternalLink, MapPin, Minus, Ruler } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { Picture } from '@/components/ui/Picture';
 import { Sheet } from '@/components/ui/Sheet';
 import type { Offer, Showroom } from '@/data/schema';
-import { useLocale, useT } from '@/i18n/locale-context';
-import { pickText, textOf } from '@/i18n/localized';
+import { getOffers } from '@/features/offers/offers.repository';
+import { DemoBadge, ShowroomFacts, ShowroomLinks } from '@/features/showrooms/ShowroomDetails';
+import { useLocale, useLocalizedHref, useT } from '@/i18n/locale-context';
+import { pickText } from '@/i18n/localized';
 import { formatDate, formatNumber, formatPrice } from '@/lib/format';
 import { track } from '@/lib/analytics';
-import { shouldShowOldPrice, totalCost } from '../offer.logic';
+import { useNow } from '@/lib/use-now';
+import { activeOffers, shouldShowOldPrice, totalCost } from '../offer.logic';
 import { ZoomableImage } from './ZoomableImage';
 
 /** A titled block on the offer page. */
@@ -271,11 +275,15 @@ export function DimensionsBlock({ offer, children }: { offer: Offer; children?: 
   );
 }
 
-export function ShowroomBlock({ showroom }: { showroom: Showroom }) {
+/** Where to try it, with a way to the showroom's other offers when it has any. */
+export function ShowroomBlock({ showroom, offerId }: { showroom: Showroom; offerId: string }) {
   const t = useT();
   const locale = useLocale();
+  const href = useLocalizedHref();
   const name = pickText(showroom.name, locale);
-  const address = pickText(showroom.address, locale);
+  const others = activeOffers(getOffers(), useNow()).filter(
+    (offer) => offer.showroomId === showroom.id && offer.id !== offerId,
+  ).length;
 
   return (
     <DetailCard
@@ -285,39 +293,20 @@ export function ShowroomBlock({ showroom }: { showroom: Showroom }) {
     >
       <p lang={name.lang} className="font-display text-lg font-semibold">
         {name.text}
-        {showroom.isDemo && (
-          <span className="ms-2 rounded-full bg-ink/80 px-2 py-0.5 align-middle text-[11px] font-semibold text-white">
-            {t('offer.demo')}
-          </span>
-        )}
+        {showroom.isDemo && <DemoBadge />}
       </p>
-      <p lang={address.lang} className="mt-1 text-ink-muted">
-        {address.text}
-      </p>
-      <p className="mt-3 flex items-start gap-2 text-sm">
-        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-        <span>
-          <span className="font-semibold">{t('offer.hours')}: </span>
-          {textOf(showroom.hours, locale)}
-        </span>
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <a href={showroom.mapUrl} target="_blank" rel="noopener noreferrer" className="btn-quiet">
-          <MapPin className="h-4 w-4" aria-hidden="true" />
-          {t('offer.openMap')}
-        </a>
-        {showroom.instagramUrl && (
-          <a
-            href={showroom.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-quiet"
-          >
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            {t('footer.instagram')}
-          </a>
-        )}
+      <ShowroomFacts showroom={showroom} />
+      <div className="mt-4">
+        <ShowroomLinks showroom={showroom} />
       </div>
+      {others > 0 && (
+        <Link
+          to={`${href('/showrooms')}#${showroom.id}`}
+          className="link mt-4 inline-flex min-h-[44px] items-center"
+        >
+          {t('offer.moreFromShowroom', { count: others })}
+        </Link>
+      )}
     </DetailCard>
   );
 }

@@ -8,6 +8,7 @@ export default [
     route('search', 'routes/search.tsx'),
     route('list', 'routes/list.tsx'),
     route('how-it-works', 'routes/how-it-works.tsx'),
+    route('showrooms', 'routes/showrooms.tsx'),
     route('complaint', 'routes/complaint.tsx'),
     route('privacy', 'routes/privacy.tsx'),
   ]),

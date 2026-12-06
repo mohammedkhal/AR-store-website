@@ -3,7 +3,15 @@ import offers from '../data/offers.json';
 import { LOCALES } from '../i18n/locales';
 
 /** Pages that exist once per language, relative to `/:lang`. */
-export const STATIC_PAGES = ['', '/search', '/list', '/how-it-works', '/complaint', '/privacy'];
+export const STATIC_PAGES = [
+  '',
+  '/search',
+  '/list',
+  '/how-it-works',
+  '/showrooms',
+  '/complaint',
+  '/privacy',
+];
 
 /** Every page built to static HTML: each language's pages and every offer, including ended ones. */
 export function prerenderPaths(): string[] {

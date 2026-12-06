@@ -31,6 +31,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link className={footerLink} to={href('/showrooms')}>
+                {t('nav.showrooms')}
+              </Link>
+            </li>
+            <li>
               <Link className={footerLink} to={href('/complaint')}>
                 {t('nav.complaint')}
               </Link>

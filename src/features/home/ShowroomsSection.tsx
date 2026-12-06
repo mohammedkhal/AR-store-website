@@ -1,10 +1,11 @@
 import { MapPin } from 'lucide-react';
 import { Link } from 'react-router';
 import { getShowrooms } from '@/features/offers/offers.repository';
+import { DemoBadge } from '@/features/showrooms/ShowroomDetails';
 import { useLocale, useLocalizedHref, useT } from '@/i18n/locale-context';
 import { pickText, textOf } from '@/i18n/localized';
 
-/** The showrooms taking part, each linking to the search filtered by its area. */
+/** The showrooms taking part, each linking to its address, hours and offers. */
 export function ShowroomsSection() {
   const t = useT();
   const locale = useLocale();
@@ -12,9 +13,14 @@ export function ShowroomsSection() {
 
   return (
     <section aria-labelledby="showrooms-title" className="page-wrap py-14 md:py-20">
-      <h2 id="showrooms-title" className="section-title">
-        {t('home.showroomsTitle')}
-      </h2>
+      <div className="flex items-end justify-between gap-4">
+        <h2 id="showrooms-title" className="section-title">
+          {t('home.showroomsTitle')}
+        </h2>
+        <Link to={href('/showrooms')} className="link shrink-0">
+          {t('home.allShowrooms')}
+        </Link>
+      </div>
       <p className="mt-2 text-ink-muted">{t('home.showroomsBody')}</p>
       <ul className="mt-6 flex flex-wrap gap-3">
         {getShowrooms().map((showroom) => {
@@ -22,7 +28,7 @@ export function ShowroomsSection() {
           return (
             <li key={showroom.id}>
               <Link
-                to={`${href('/search')}?area=${showroom.areaId}`}
+                to={`${href('/showrooms')}#${showroom.id}`}
                 className="card flex min-h-[56px] items-center gap-3 px-4 py-2 transition-[transform,box-shadow] duration-base ease-out hover:-translate-y-0.5 hover:shadow-lift"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -34,11 +40,7 @@ export function ShowroomsSection() {
                   </span>
                   <span className="text-sm text-ink-muted">{textOf(showroom.area, locale)}</span>
                 </span>
-                {showroom.isDemo && (
-                  <span className="ms-2 rounded-full bg-ink/80 px-2 py-0.5 text-[11px] font-semibold text-white">
-                    {t('offer.demo')}
-                  </span>
-                )}
+                {showroom.isDemo && <DemoBadge />}
               </Link>
             </li>
           );

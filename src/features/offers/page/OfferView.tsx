@@ -109,7 +109,7 @@ export function OfferView({ offer }: { offer: Offer }) {
         <DimensionsBlock offer={offer}>
           <FitChecker offer={offer} onSeeInPlace={seeInRoom} />
         </DimensionsBlock>
-        <ShowroomBlock showroom={showroom} />
+        <ShowroomBlock showroom={showroom} offerId={offer.id} />
         <TermsBlock offer={offer} />
       </div>
 

@@ -16,6 +16,8 @@
     "listDescription": "The offers you saved. Compare them and send them to your family.",
     "howTitle": "How Jarrebha works",
     "howDescription": "See it in your room, hold the price free for 7 days, and try it in the showroom before you pay.",
+    "showroomsTitle": "Participating showrooms | Jarrebha",
+    "showroomsDescription": "The Amman furniture showrooms whose offers we publish: address, opening hours and all their current offers.",
     "complaintTitle": "Make a complaint | Jarrebha",
     "complaintDescription": "If a showroom doesn't honour a held price, we follow up within 48 hours.",
     "privacyTitle": "Privacy | Jarrebha",
@@ -28,6 +30,7 @@
     "home": "Home",
     "offers": "Offers",
     "howItWorks": "How it works",
+    "showrooms": "Showrooms",
     "myList": "My list",
     "complaint": "Complaint",
     "privacy": "Privacy",
@@ -94,7 +97,8 @@
     "promiseBody": "If the showroom doesn't honour the held price, tell us. We follow up within 48 hours, and if it isn't fixed we remove their offers.",
     "promiseCta": "Make a complaint",
     "showroomsTitle": "Participating showrooms",
-    "showroomsBody": "Tap an area to see its showrooms' offers.",
+    "showroomsBody": "Tap a showroom to see its address, hours and offers.",
+    "allShowrooms": "All showrooms",
     "faqTitle": "Common questions",
     "faq": {
       "q1": "Who runs this page?",
@@ -168,6 +172,10 @@
     "hours": "Opening hours",
     "openMap": "Open in maps",
     "showroomConfirm": "The showroom's own post confirming this offer",
+    "moreFromShowroom": {
+      "one": "1 more offer from this showroom",
+      "other": "{count} more offers from this showroom"
+    },
     "termsTitle": "Showroom terms",
     "deliveryDays": {
       "zero": "Same-day delivery",
@@ -320,6 +328,16 @@
   "how": {
     "title": "How Jarrebha works",
     "intro": "We gather real offers from Amman showrooms, check every discount, and let you try before you pay."
+  },
+  "showrooms": {
+    "title": "Participating showrooms",
+    "intro": "The showrooms whose offers we publish, with their addresses and opening hours. Every discount is checked, and you try the piece and pay in the showroom itself.",
+    "noOffers": "No offers from this showroom right now.",
+    "offerCount": {
+      "one": "{count} offer",
+      "other": "{count} offers"
+    },
+    "demo": "Demo showroom"
   },
   "complaint": {
     "title": "Make a complaint",

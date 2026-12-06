@@ -74,6 +74,8 @@ All content lives in `src/data/`, and `npm run build` refuses to build if any of
    needs a price-proof photo.
 
 Showrooms are in `src/data/showrooms.json`. Use the street and district only, never a house number.
+Each showroom gets its own section on the showrooms page (`/ar/showrooms#<id>`), with its current
+offers; add `instagramUrl` to show a link to its Instagram.
 
 ### Translations
 

@@ -10,6 +10,8 @@ const PAGES = [
   '/en/offer/recliner-office-chair',
   '/ar/list?ids=sofa-sage-3-seat,dieffenbachia-plant',
   '/en/how-it-works',
+  '/ar/showrooms',
+  '/en/showrooms',
   '/ar/complaint',
   '/en/privacy',
 ];
