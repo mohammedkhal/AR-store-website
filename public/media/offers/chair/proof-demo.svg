@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" font-family="'Segoe UI', Tahoma, Arial, sans-serif" direction="rtl">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" font-family="'Segoe UI', Tahoma, Arial, sans-serif">
+  <!-- Arabic lines end at their x on the right: text-anchor="end" in the default direction. With direction="rtl" on the root, Chrome flips the anchor and the lines run off the card. -->
   <rect width="800" height="1000" fill="#FBF8F3"/>
   <rect x="40" y="40" width="720" height="920" rx="28" fill="#FFFFFF" stroke="#DCD2C2" stroke-width="2"/>
   <circle cx="680" cy="110" r="34" fill="#2F4A3A"/>
@@ -16,6 +17,6 @@
   <g transform="translate(400 420) rotate(-18)">
     <rect x="-250" y="-60" width="500" height="120" rx="16" fill="none" stroke="#B3471F" stroke-width="8" opacity="0.85"/>
     <text x="0" y="-6" font-size="44" font-weight="800" fill="#B3471F" text-anchor="middle" opacity="0.9">مثال توضيحي</text>
-    <text x="0" y="40" font-size="30" font-weight="700" fill="#B3471F" text-anchor="middle" opacity="0.9" direction="ltr">DEMO EXAMPLE</text>
+    <text x="0" y="40" font-size="30" font-weight="700" fill="#B3471F" text-anchor="middle" opacity="0.9">DEMO EXAMPLE</text>
   </g>
 </svg>
