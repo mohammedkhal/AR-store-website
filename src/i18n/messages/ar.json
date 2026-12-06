@@ -286,7 +286,16 @@
     "sortPriceAsc": "الأرخص أولاً",
     "sortPriceDesc": "الأغلى أولاً",
     "sortEnding": "ينتهي قريباً",
-    "showResults": "اعرض النتائج"
+    "showResults": {
+      "zero": "ما في نتائج",
+      "one": "اعرض نتيجة وحدة",
+      "two": "اعرض نتيجتين",
+      "few": "اعرض {count} نتائج",
+      "many": "اعرض {count} نتيجة",
+      "other": "اعرض {count} نتيجة"
+    },
+    "clear": "امسح البحث",
+    "askUsAnything": "قطعة أثاث بسعر مناسب"
   },
   "list": {
     "title": "قائمتي",

@@ -47,6 +47,7 @@ export function Header() {
         <nav aria-label={t('nav.home')} className="flex items-center">
           <Link
             to={href('/search')}
+            state={{ focusSearch: true }}
             className={`${iconButton} md:hidden`}
             aria-label={t('search.open')}
           >

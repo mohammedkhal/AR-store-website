@@ -276,7 +276,12 @@
     "sortPriceAsc": "Lowest price first",
     "sortPriceDesc": "Highest price first",
     "sortEnding": "Ending soonest",
-    "showResults": "Show results"
+    "showResults": {
+      "one": "Show {count} result",
+      "other": "Show {count} results"
+    },
+    "clear": "Clear search",
+    "askUsAnything": "a piece of furniture at a good price"
   },
   "list": {
     "title": "My list",

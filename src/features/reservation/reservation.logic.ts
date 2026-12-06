@@ -1,3 +1,4 @@
+import { normalizeDigits } from '@/lib/digits';
 import { AMMAN_UTC_OFFSET } from '@/lib/format';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -6,13 +7,6 @@ const AMMAN_OFFSET_MS = 3 * 60 * 60 * 1000;
 export const NAME_MAX_LENGTH = 60;
 /** How many days ahead a visitor can pick for the showroom visit (today included). */
 export const VISIT_DAY_OPTIONS = 7;
-
-/** Arabic-Indic (٠-٩) and Persian (۰-۹) digits to 0-9: phones type either. */
-export function normalizeDigits(value: string): string {
-  return value
-    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
-    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0));
-}
 
 export type JordanMobile = {
   /** As Jordanians write it: 0791234567. */

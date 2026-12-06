@@ -3,11 +3,11 @@ import {
   ammanDay,
   buildVisitIcs,
   createReservationCode,
-  normalizeDigits,
   parseJordanMobile,
   validateReservation,
   visitDayOptions,
 } from './reservation.logic';
+import { normalizeDigits } from '@/lib/digits';
 
 describe('parseJordanMobile', () => {
   it.each([

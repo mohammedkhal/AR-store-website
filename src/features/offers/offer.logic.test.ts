@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import type { Offer } from '@/data/schema';
 import {
   isOfferActive,
   lowestMonthlyPlan,
@@ -9,33 +8,9 @@ import {
   shouldShowOldPrice,
   totalCost,
 } from './offer.logic';
+import { makeOffer } from '@/test/make-offer';
 
 const bank = { ar: 'بنك' };
-
-function makeOffer(overrides: Partial<Offer> = {}): Offer {
-  return {
-    id: 'test',
-    showroomId: 'room',
-    category: 'sofa',
-    tags: [],
-    title: { ar: 'كنبة' },
-    description: { ar: 'وصف' },
-    priceNow: 249,
-    installments: [],
-    deliveryCost: 10,
-    assemblyCost: 5,
-    deliveryDays: 3,
-    warranty: { ar: 'سنة' },
-    returnPolicy: { ar: '3 أيام' },
-    offerStartsAt: '2026-12-06',
-    offerEndsAt: '2027-01-31',
-    dimensionsCm: { w: 200, d: 90, h: 80 },
-    glb: '/media/models/x.glb',
-    images: [{ src: '/media/x' }],
-    isDemo: true,
-    ...overrides,
-  };
-}
 
 describe('shouldShowOldPrice', () => {
   it('needs both a higher old price and a proof image', () => {

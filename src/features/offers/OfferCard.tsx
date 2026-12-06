@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { Picture } from '@/components/ui/Picture';
 import type { Offer } from '@/data/schema';
 import { SaveButton } from '@/features/list/SaveButton';
+import { Highlight } from '@/features/search/Highlight';
 import { useLocale, useLocalizedHref, useT } from '@/i18n/locale-context';
 import { pickText, textOf } from '@/i18n/localized';
 import { formatPrice, joinParts } from '@/lib/format';
@@ -15,13 +16,20 @@ type OfferCardProps = {
   /** Cards in the first row of the page load their photo eagerly. */
   priority?: boolean;
   headingLevel?: 'h2' | 'h3';
+  /** Search words to mark in the title. */
+  highlight?: readonly string[];
 };
 
 /**
  * One offer, in the order a buyer decides: the photo, what and where, the price and its proof,
  * the monthly payment, delivery, the end date, then the two actions.
  */
-export function OfferCard({ offer, priority = false, headingLevel = 'h3' }: OfferCardProps) {
+export function OfferCard({
+  offer,
+  priority = false,
+  headingLevel = 'h3',
+  highlight = [],
+}: OfferCardProps) {
   const t = useT();
   const locale = useLocale();
   const href = useLocalizedHref();
@@ -61,7 +69,7 @@ export function OfferCard({ offer, priority = false, headingLevel = 'h3' }: Offe
             lang={title.lang}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-action"
           >
-            {title.text}
+            <Highlight text={title.text} terms={highlight} />
           </Link>
         </Heading>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-muted">
