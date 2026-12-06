@@ -30,10 +30,20 @@ declare module 'react' {
 }
 
 /** The parts of the element's runtime API this site reads. */
+export type Vector3 = { x: number; y: number; z: number };
+
 export interface ModelViewerElement extends HTMLElement {
   readonly canActivateAR: boolean;
   readonly loaded: boolean;
-  getDimensions(): { x: number; y: number; z: number };
+  cameraOrbit: string;
+  cameraTarget: string;
+  fieldOfView: string;
+  /** The model's size in metres. */
+  getDimensions(): Vector3;
+  getBoundingBoxCenter(): Vector3;
+  /** Where a hotspot sits on the canvas now, in CSS pixels. */
+  queryHotspot(name: string): { canvasPosition: Vector3; facingCamera: boolean } | null;
+  jumpCameraToGoal(): void;
   activateAR(): Promise<void>;
 }
 

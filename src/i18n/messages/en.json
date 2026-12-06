@@ -184,7 +184,9 @@
     "openPhoto": "Enlarge photo",
     "nextPhoto": "Next photo",
     "prevPhoto": "Previous photo",
-    "imageAlt": "{title}, photo {n}"
+    "imageAlt": "{title}, photo {n}",
+    "resetView": "Reset view",
+    "hotspotsLabel": "Details on the model"
   },
   "fit": {
     "title": "Will it fit?",

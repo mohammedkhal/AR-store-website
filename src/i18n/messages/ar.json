@@ -191,7 +191,9 @@
     "openPhoto": "كبّر الصورة",
     "nextPhoto": "الصورة التالية",
     "prevPhoto": "الصورة السابقة",
-    "imageAlt": "{title}، صورة {n}"
+    "imageAlt": "{title}، صورة {n}",
+    "resetView": "رجّع المنظر",
+    "hotspotsLabel": "تفاصيل على المجسّم"
   },
   "fit": {
     "title": "بتزبط عندي؟",

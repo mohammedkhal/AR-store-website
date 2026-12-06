@@ -1,14 +1,21 @@
-import { Box, Info, Loader2, ScanLine, TriangleAlert } from 'lucide-react';
+import { Box, Info, Loader2, RotateCcw, Ruler, ScanLine, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Picture } from '@/components/ui/Picture';
 import type { Offer } from '@/data/schema';
 import { useLocale, useT } from '@/i18n/locale-context';
+import { textDirection } from '@/i18n/locales';
 import { useClientValue } from '@/lib/use-client-value';
 import { formatNumber } from '@/lib/format';
 import { track } from '@/lib/analytics';
 import type { ModelViewerElement } from '@/types/model-viewer';
+import { boxPoints, DimensionLines, ModelHotspots, type BoxPoints } from './ModelOverlays';
 
 type Status = 'idle' | 'loading' | 'ready' | 'error';
+
+/** model-viewer's opening camera. Reset alternates with a hair-different angle, because
+ *  setting the same value again is ignored. */
+const START_ORBIT = '0deg 75deg 105%';
+const START_ORBIT_NUDGED = '0.01deg 75deg 105%';
 
 /** Loads the 3D viewer only when asked: it is the heaviest thing on the site. */
 async function loadModelViewer() {
@@ -32,6 +39,8 @@ export function ModelStage({ offer, title }: ModelStageProps) {
   const viewerRef = useRef<ModelViewerElement>(null);
   const [status, setStatus] = useState<Status>('idle');
   const [canAR, setCanAR] = useState<boolean | null>(null);
+  const [box, setBox] = useState<BoxPoints | null>(null);
+  const [showSizes, setShowSizes] = useState(false);
   const inApp = useClientValue(isInAppBrowser, false);
   const cover = offer.images[0];
   const { w, d, h } = offer.dimensionsCm;
@@ -42,6 +51,7 @@ export function ModelStage({ offer, title }: ModelStageProps) {
     const onLoad = () => {
       setStatus('ready');
       setCanAR(viewer.canActivateAR);
+      setBox(boxPoints(viewer));
     };
     const onError = () => setStatus('error');
     viewer.addEventListener('load', onLoad);
@@ -64,6 +74,19 @@ export function ModelStage({ offer, title }: ModelStageProps) {
 
   const showViewer = status === 'loading' || status === 'ready';
 
+  const resetView = () => {
+    const viewer = viewerRef.current;
+    if (!viewer) return;
+    viewer.cameraTarget = 'auto auto auto';
+    viewer.fieldOfView = 'auto';
+    viewer.cameraOrbit = viewer.cameraOrbit === START_ORBIT ? START_ORBIT_NUDGED : START_ORBIT;
+  };
+
+  const toggleSizes = () => {
+    setShowSizes(!showSizes);
+    track('toggle_dimensions', { offer_id: offer.id, on: !showSizes });
+  };
+
   return (
     <div>
       {inApp && (
@@ -75,7 +98,10 @@ export function ModelStage({ offer, title }: ModelStageProps) {
 
       <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line/70 bg-gradient-to-b from-surface to-bg-deep">
         {showViewer ? (
+          // model-viewer places hotspots from the left, so it lays out LTR; its labels and buttons
+          // keep the page's direction.
           <model-viewer
+            dir="ltr"
             ref={viewerRef}
             src={offer.glb}
             ios-src={offer.usdz}
@@ -84,13 +110,20 @@ export function ModelStage({ offer, title }: ModelStageProps) {
             ar-modes="webxr scene-viewer quick-look"
             ar-scale="fixed"
             camera-controls
+            camera-orbit={START_ORBIT}
             touch-action="pan-y"
+            onDoubleClick={resetView}
             shadow-intensity="1"
             interaction-prompt="auto"
             loading="eager"
           >
+            {showSizes && box && (
+              <DimensionLines viewerRef={viewerRef} points={box} offer={offer} />
+            )}
+            {offer.hotspots && <ModelHotspots offer={offer} hotspots={offer.hotspots} />}
             <button
               slot="ar-button"
+              dir={textDirection(locale)}
               type="button"
               onClick={() => track('open_ar', { offer_id: offer.id })}
               className="btn-action absolute inset-x-4 bottom-4 md:inset-x-auto md:end-4"
@@ -125,6 +158,29 @@ export function ModelStage({ offer, title }: ModelStageProps) {
               {t('common.cm')}
             </span>
           </button>
+        )}
+
+        {status === 'ready' && (
+          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+            <button
+              type="button"
+              aria-pressed={showSizes}
+              onClick={toggleSizes}
+              className="chip min-h-[40px] bg-surface/95 shadow-card aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-on"
+            >
+              <Ruler className="h-4 w-4" aria-hidden="true" />
+              {showSizes ? t('offer.hideDimensions') : t('offer.showDimensions')}
+            </button>
+            <button
+              type="button"
+              onClick={resetView}
+              aria-label={t('offer.resetView')}
+              title={t('offer.resetView')}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface/95 text-primary shadow-card transition-transform duration-fast active:scale-95"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         )}
 
         {status === 'loading' && (

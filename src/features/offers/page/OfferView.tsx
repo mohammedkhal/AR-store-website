@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { Offer } from '@/data/schema';
+import { FitChecker } from '@/features/fit/FitChecker';
 import { ReservationSheet } from '@/features/reservation/ReservationSheet';
 import { useLocale, useLocalizedHref, useT } from '@/i18n/locale-context';
 import { pickText } from '@/i18n/localized';
@@ -19,6 +20,7 @@ import {
   ShowroomBlock,
   TermsBlock,
 } from './OfferDetails';
+import { InstallmentCalculator } from './InstallmentCalculator';
 import { OfferMedia, type MediaTab } from './OfferMedia';
 import { OfferSummary } from './OfferSummary';
 import { StickyReserveBar } from './StickyReserveBar';
@@ -95,8 +97,12 @@ export function OfferView({ offer }: { offer: Offer }) {
       <div className="mt-12 grid grid-cols-1 items-start gap-5 md:grid-cols-2">
         <PriceProof offer={offer} title={title.text} />
         <PriceTable offer={offer} />
-        <InstallmentsTable offer={offer} />
-        <DimensionsBlock offer={offer} />
+        <InstallmentsTable offer={offer}>
+          <InstallmentCalculator offer={offer} />
+        </InstallmentsTable>
+        <DimensionsBlock offer={offer}>
+          <FitChecker offer={offer} onSeeInPlace={seeInRoom} />
+        </DimensionsBlock>
         <ShowroomBlock showroom={showroom} />
         <TermsBlock offer={offer} />
       </div>
