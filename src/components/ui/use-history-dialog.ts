@@ -25,7 +25,7 @@ function closeSheet(dialog: HTMLDialogElement | null, id: string) {
  *   and URL changes the page makes after closing land on the right entry;
  * - dragging the header down closes it, with the close button as the non-gesture way.
  */
-export function useSheetDialog(onClose: () => void) {
+export function useHistoryDialog(onClose: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const mounted = useRef(false);

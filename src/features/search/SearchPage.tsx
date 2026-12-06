@@ -173,7 +173,11 @@ export function SearchPage() {
           }}
         >
           {hits.map((hit, index) => (
-            <li key={hit.offer.id} className="flex">
+            <li
+              key={hit.offer.id}
+              className="reveal flex"
+              style={{ viewTransitionName: `result-${hit.offer.id}` }}
+            >
               <OfferCard offer={hit.offer} priority={index < 3} highlight={hit.terms} />
             </li>
           ))}

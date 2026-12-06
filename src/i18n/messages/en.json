@@ -186,7 +186,9 @@
     "prevPhoto": "Previous photo",
     "imageAlt": "{title}, photo {n}",
     "resetView": "Reset view",
-    "hotspotsLabel": "Details on the model"
+    "hotspotsLabel": "Details on the model",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "fit": {
     "title": "Will it fit?",

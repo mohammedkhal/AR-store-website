@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { useT } from '@/i18n/locale-context';
-import { useSheetDialog } from './use-sheet-dialog';
+import { useHistoryDialog } from './use-history-dialog';
 
 type SheetProps = {
   title: ReactNode;
@@ -21,7 +21,7 @@ const WIDTH = { md: 'md:max-w-lg', lg: 'md:max-w-3xl' } as const;
 export function Sheet({ title, onClose, children, size = 'md' }: SheetProps) {
   const t = useT();
   const titleId = useId();
-  const { ref, requestClose, dragHandlers } = useSheetDialog(onClose);
+  const { ref, requestClose, dragHandlers } = useHistoryDialog(onClose);
 
   return (
     <dialog

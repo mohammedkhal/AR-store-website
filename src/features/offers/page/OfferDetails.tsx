@@ -1,13 +1,14 @@
 import { BadgeCheck, Check, Clock, ExternalLink, MapPin, Minus, Ruler } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Picture } from '@/components/ui/Picture';
-import { useModalDialog } from '@/components/ui/use-modal-dialog';
+import { Sheet } from '@/components/ui/Sheet';
 import type { Offer, Showroom } from '@/data/schema';
 import { useLocale, useT } from '@/i18n/locale-context';
 import { pickText, textOf } from '@/i18n/localized';
 import { formatDate, formatNumber, formatPrice } from '@/lib/format';
 import { track } from '@/lib/analytics';
 import { shouldShowOldPrice, totalCost } from '../offer.logic';
+import { ZoomableImage } from './ZoomableImage';
 
 /** A titled block on the offer page. */
 export function DetailCard({
@@ -40,7 +41,7 @@ export function PriceProof({ offer, title }: { offer: Offer; title: string }) {
   const t = useT();
   const locale = useLocale();
   const [open, setOpen] = useState(false);
-  const dialogRef = useModalDialog(open, () => setOpen(false));
+  const [zoom, setZoom] = useState(1);
   if (!shouldShowOldPrice(offer)) return null;
 
   const alt = t('offer.proofImageAlt', { title });
@@ -95,19 +96,32 @@ export function PriceProof({ offer, title }: { offer: Offer; title: string }) {
         </div>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        aria-label={alt}
-        className="m-auto max-h-[90dvh] w-[min(92vw,32rem)] overflow-auto rounded-xl bg-surface p-0 backdrop:bg-ink/60 open:animate-pop"
-      >
-        <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
-          <p className="font-semibold text-primary">{t('offer.proofTitle')}</p>
-          <button type="button" onClick={() => setOpen(false)} className="link" autoFocus>
-            {t('common.close')}
-          </button>
-        </div>
-        <Picture src={offer.priceProofImage} alt={alt} sizes="512px" imgClassName="w-full" />
-      </dialog>
+      {open && (
+        <Sheet
+          title={t('offer.proofTitle')}
+          onClose={() => {
+            setOpen(false);
+            setZoom(1);
+          }}
+        >
+          {(close) => (
+            <div className="overflow-hidden rounded-md border border-line bg-white">
+              <ZoomableImage
+                zoom={zoom}
+                onZoomChange={setZoom}
+                onSwipe={(direction) => direction === 'down' && close()}
+              >
+                <Picture
+                  src={offer.priceProofImage}
+                  alt={alt}
+                  sizes="512px"
+                  imgClassName="w-full"
+                />
+              </ZoomableImage>
+            </div>
+          )}
+        </Sheet>
+      )}
     </DetailCard>
   );
 }

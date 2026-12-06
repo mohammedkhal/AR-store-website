@@ -1,9 +1,10 @@
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Picture } from '@/components/ui/Picture';
-import { useModalDialog } from '@/components/ui/use-modal-dialog';
+import { useHistoryDialog } from '@/components/ui/use-history-dialog';
 import { useLocale, useT } from '@/i18n/locale-context';
 import { textDirection } from '@/i18n/locales';
+import { STEP_ZOOM, ZoomableImage } from './ZoomableImage';
 
 export type GallerySlide = { src: string; alt: string; label?: string };
 
@@ -141,20 +142,20 @@ export function PhotoGallery({ slides, title }: PhotoGalleryProps) {
         </ul>
       )}
 
-      <Lightbox
-        open={lightbox}
-        onClose={() => setLightbox(false)}
-        slides={slides}
-        index={active}
-        onStep={(delta) => step(delta)}
-        rtl={rtl}
-      />
+      {lightbox && (
+        <Lightbox
+          onClose={() => setLightbox(false)}
+          slides={slides}
+          index={active}
+          onStep={(delta) => step(delta)}
+          rtl={rtl}
+        />
+      )}
     </div>
   );
 }
 
 type LightboxProps = {
-  open: boolean;
   onClose: () => void;
   slides: GallerySlide[];
   index: number;
@@ -162,17 +163,27 @@ type LightboxProps = {
   rtl: boolean;
 };
 
-function Lightbox({ open, onClose, slides, index, onStep, rtl }: LightboxProps) {
+/**
+ * Full-screen photos. Pinch, drag and double tap to zoom; swipe sideways to turn, down to close.
+ * Every gesture has a button too, and Back closes it. Mounted only while open.
+ */
+function Lightbox({ onClose, slides, index, onStep, rtl }: LightboxProps) {
   const t = useT();
-  const ref = useModalDialog(open, onClose);
+  const { ref, requestClose } = useHistoryDialog(onClose);
+  const [zoom, setZoom] = useState(1);
   const slide = slides[index];
   const PrevIcon = rtl ? ChevronRight : ChevronLeft;
   const NextIcon = rtl ? ChevronLeft : ChevronRight;
 
+  const turn = (delta: number) => {
+    setZoom(1);
+    onStep(delta);
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     const forward = event.key === (rtl ? 'ArrowLeft' : 'ArrowRight');
-    onStep(forward ? 1 : -1);
+    turn(forward ? 1 : -1);
   };
 
   const control =
@@ -185,36 +196,61 @@ function Lightbox({ open, onClose, slides, index, onStep, rtl }: LightboxProps) 
       aria-label={slide?.alt}
       className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink/95 p-0 backdrop:bg-ink/60 open:flex open:animate-fade-in open:flex-col"
     >
-      <div className="flex items-center justify-between p-3 text-white">
+      <div className="flex items-center justify-between gap-2 p-3 text-white">
         <span className="px-2 text-sm font-semibold">
           {t('offer.photoOf', { n: index + 1, total: slides.length })}
         </span>
-        <button
-          type="button"
-          onClick={onClose}
-          className={control}
-          aria-label={t('common.close')}
-          autoFocus
-        >
-          <X className="h-6 w-6" aria-hidden="true" />
-        </button>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setZoom(zoom > 1 ? 1 : STEP_ZOOM)}
+            className={control}
+            aria-label={zoom > 1 ? t('offer.zoomOut') : t('offer.zoomIn')}
+          >
+            {zoom > 1 ? (
+              <ZoomOut className="h-6 w-6" aria-hidden="true" />
+            ) : (
+              <ZoomIn className="h-6 w-6" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={requestClose}
+            className={control}
+            aria-label={t('common.close')}
+            autoFocus
+          >
+            <X className="h-6 w-6" aria-hidden="true" />
+          </button>
+        </div>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 pb-6">
-        {open && slide && (
-          <Picture
+        {slide && (
+          <ZoomableImage
             key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            sizes="100vw"
-            className="contents"
-            imgClassName="max-h-full max-w-full animate-fade-in rounded-md bg-white object-contain"
-          />
+            zoom={zoom}
+            onZoomChange={setZoom}
+            onSwipe={(direction) => {
+              if (direction === 'down') return requestClose();
+              // In Arabic the next photo sits to the left, so a swipe to the right brings it in.
+              const towardsNext = rtl ? direction === 'right' : direction === 'left';
+              if (slides.length > 1) turn(towardsNext ? 1 : -1);
+            }}
+          >
+            <Picture
+              src={slide.src}
+              alt={slide.alt}
+              sizes="100vw"
+              className="contents"
+              imgClassName="max-h-[calc(100dvh-7rem)] max-w-full animate-fade-in rounded-md bg-white object-contain"
+            />
+          </ZoomableImage>
         )}
         {slides.length > 1 && (
           <>
             <button
               type="button"
-              onClick={() => onStep(-1)}
+              onClick={() => turn(-1)}
               className={`${control} absolute start-3 top-1/2 -translate-y-1/2`}
               aria-label={t('offer.prevPhoto')}
             >
@@ -222,7 +258,7 @@ function Lightbox({ open, onClose, slides, index, onStep, rtl }: LightboxProps) 
             </button>
             <button
               type="button"
-              onClick={() => onStep(1)}
+              onClick={() => turn(1)}
               className={`${control} absolute end-3 top-1/2 -translate-y-1/2`}
               aria-label={t('offer.nextPhoto')}
             >

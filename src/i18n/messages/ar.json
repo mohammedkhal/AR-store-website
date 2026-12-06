@@ -193,7 +193,9 @@
     "prevPhoto": "الصورة السابقة",
     "imageAlt": "{title}، صورة {n}",
     "resetView": "رجّع المنظر",
-    "hotspotsLabel": "تفاصيل على المجسّم"
+    "hotspotsLabel": "تفاصيل على المجسّم",
+    "zoomIn": "تكبير",
+    "zoomOut": "تصغير"
   },
   "fit": {
     "title": "بتزبط عندي؟",

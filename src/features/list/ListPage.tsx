@@ -91,7 +91,7 @@ export function ListPage() {
 
           <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {offers.map((offer, index) => (
-              <li key={offer.id} className="flex flex-col gap-2">
+              <li key={offer.id} className="reveal flex flex-col gap-2">
                 <div className="flex flex-1">
                   <OfferCard offer={offer} priority={index < 3} />
                 </div>
