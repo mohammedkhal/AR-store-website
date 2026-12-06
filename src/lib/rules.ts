@@ -12,6 +12,9 @@ export const FOLLOW_UP_HOURS = 48;
 /** Largest 3D model we ship; bigger files are too slow on mid-range phones. */
 export const MAX_MODEL_BYTES = 5 * 1024 * 1024;
 
+/** How far, in cm, a 3D model may differ from the size an offer states before the build fails. */
+export const MODEL_SIZE_TOLERANCE_CM = 2;
+
 /** Spare width per side below which a piece "fits, but tight". */
 export const TIGHT_FIT_CM = 10;
 

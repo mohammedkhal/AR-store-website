@@ -99,6 +99,16 @@ createServer(async (request, response) => {
     response.writeHead(404, headers);
     return response.end('Not found');
   }
+  // Pages' default for files no rule caches: the browser checks back and gets a 304 if unchanged.
+  const modified = (await stat(file)).mtime;
+  modified.setMilliseconds(0);
+  headers['Cache-Control'] ??= 'public, max-age=0, must-revalidate';
+  headers['Last-Modified'] = modified.toUTCString();
+  const since = Date.parse(request.headers['if-modified-since'] ?? '');
+  if (status === 200 && since >= modified.getTime()) {
+    response.writeHead(304, headers);
+    return response.end();
+  }
   response.writeHead(status, {
     ...headers,
     'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream',

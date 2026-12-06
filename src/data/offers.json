@@ -103,7 +103,7 @@
     },
     "offerStartsAt": "2026-12-06",
     "offerEndsAt": "2027-01-31",
-    "dimensionsCm": { "w": 75, "d": 77, "h": 115 },
+    "dimensionsCm": { "w": 52, "d": 58, "h": 100 },
     "glb": "/media/models/office-chair.glb",
     "images": [
       { "src": "/media/offers/chair/photo-1" },
@@ -134,7 +134,7 @@
     },
     "offerStartsAt": "2026-12-06",
     "offerEndsAt": "2027-01-15",
-    "dimensionsCm": { "w": 40, "d": 40, "h": 80 },
+    "dimensionsCm": { "w": 49, "d": 51, "h": 69 },
     "glb": "/media/models/plant.glb",
     "images": [{ "src": "/media/offers/plant/photo-1" }],
     "isDemo": true

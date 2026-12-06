@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Picture } from '@/components/ui/Picture';
 import type { Offer } from '@/data/schema';
 import { useLocale, useT } from '@/i18n/locale-context';
-import { textDirection } from '@/i18n/locales';
 import { useClientValue } from '@/lib/use-client-value';
 import { formatNumber } from '@/lib/format';
 import { track } from '@/lib/analytics';
@@ -12,10 +11,16 @@ import { boxPoints, DimensionLines, ModelHotspots, type BoxPoints } from './Mode
 
 type Status = 'idle' | 'loading' | 'ready' | 'error';
 
-/** model-viewer's opening camera. Reset alternates with a hair-different angle, because
- *  setting the same value again is ignored. */
-const START_ORBIT = '0deg 75deg 105%';
-const START_ORBIT_NUDGED = '0.01deg 75deg 105%';
+/** Camera distance, as a share of the distance that just frames the model. It steps back while
+ *  the size labels show, so the labels around the model stay inside the frame. model-viewer
+ *  stops zooming out at 100% unless allowed further, hence MAX_ORBIT. */
+const cameraRadius = (showSizes: boolean) => (showSizes ? '140%' : '105%');
+const MAX_ORBIT = 'auto auto 160%';
+
+/** The opening camera: straight on, a little from above. Reset alternates with a hair-different
+ *  angle, because setting the same value again is ignored. */
+const startOrbit = (showSizes: boolean, nudged = false) =>
+  `${nudged ? '0.01deg' : '0deg'} 75deg ${cameraRadius(showSizes)}`;
 
 /** Loads the 3D viewer only when asked: it is the heaviest thing on the site. */
 async function loadModelViewer() {
@@ -79,12 +84,24 @@ export function ModelStage({ offer, title }: ModelStageProps) {
     if (!viewer) return;
     viewer.cameraTarget = 'auto auto auto';
     viewer.fieldOfView = 'auto';
-    viewer.cameraOrbit = viewer.cameraOrbit === START_ORBIT ? START_ORBIT_NUDGED : START_ORBIT;
+    const start = startOrbit(showSizes);
+    viewer.cameraOrbit = viewer.cameraOrbit === start ? startOrbit(showSizes, true) : start;
+  };
+
+  const openAR = () => {
+    track('open_ar', { offer_id: offer.id });
+    void viewerRef.current?.activateAR();
   };
 
   const toggleSizes = () => {
-    setShowSizes(!showSizes);
-    track('toggle_dimensions', { offer_id: offer.id, on: !showSizes });
+    const next = !showSizes;
+    setShowSizes(next);
+    track('toggle_dimensions', { offer_id: offer.id, on: next });
+    // Keep the angle the visitor turned to; only step back or in.
+    const viewer = viewerRef.current;
+    if (!viewer) return;
+    const { theta, phi } = viewer.getCameraOrbit();
+    viewer.cameraOrbit = `${theta}rad ${phi}rad ${cameraRadius(next)}`;
   };
 
   return (
@@ -110,7 +127,8 @@ export function ModelStage({ offer, title }: ModelStageProps) {
             ar-modes="webxr scene-viewer quick-look"
             ar-scale="fixed"
             camera-controls
-            camera-orbit={START_ORBIT}
+            camera-orbit={startOrbit(false)}
+            max-camera-orbit={MAX_ORBIT}
             touch-action="pan-y"
             onDoubleClick={resetView}
             shadow-intensity="1"
@@ -121,16 +139,9 @@ export function ModelStage({ offer, title }: ModelStageProps) {
               <DimensionLines viewerRef={viewerRef} points={box} offer={offer} />
             )}
             {offer.hotspots && <ModelHotspots offer={offer} hotspots={offer.hotspots} />}
-            <button
-              slot="ar-button"
-              dir={textDirection(locale)}
-              type="button"
-              onClick={() => track('open_ar', { offer_id: offer.id })}
-              className="btn-action absolute inset-x-4 bottom-4 md:inset-x-auto md:end-4"
-            >
-              <ScanLine className="h-5 w-5" aria-hidden="true" />
-              {t('offer.arButton')}
-            </button>
+            {/* The AR button lives under the stage, where it never covers the model; this empty
+                slot keeps model-viewer from adding its own. */}
+            <span slot="ar-button" hidden />
           </model-viewer>
         ) : (
           <button
@@ -193,6 +204,13 @@ export function ModelStage({ offer, title }: ModelStageProps) {
           </p>
         )}
       </div>
+
+      {status === 'ready' && canAR && (
+        <button type="button" onClick={openAR} className="btn-action mt-3 w-full sm:w-auto">
+          <ScanLine className="h-5 w-5" aria-hidden="true" />
+          {t('offer.arButton')}
+        </button>
+      )}
 
       <p className="mt-3 text-sm text-ink-muted">
         {status === 'error' ? (

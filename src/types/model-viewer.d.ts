@@ -12,6 +12,7 @@ type ModelViewerAttributes = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTML
   'ar-placement'?: 'floor' | 'wall';
   'camera-controls'?: boolean;
   'camera-orbit'?: string;
+  'max-camera-orbit'?: string;
   'touch-action'?: string;
   'shadow-intensity'?: string;
   'shadow-softness'?: string;
@@ -41,6 +42,8 @@ export interface ModelViewerElement extends HTMLElement {
   /** The model's size in metres. */
   getDimensions(): Vector3;
   getBoundingBoxCenter(): Vector3;
+  /** The camera's current angles (radians) and distance (metres). */
+  getCameraOrbit(): { theta: number; phi: number; radius: number };
   /** Where a hotspot sits on the canvas now, in CSS pixels. */
   queryHotspot(name: string): { canvasPosition: Vector3; facingCamera: boolean } | null;
   jumpCameraToGoal(): void;
